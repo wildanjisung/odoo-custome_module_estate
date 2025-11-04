@@ -1,0 +1,120 @@
+<!-- file: /home/$USER/src/tutorials/estate/views/estate_property_views.xml -->
+<odoo>
+    <!-- Action to open Estate Properties -->
+    <record id="action_estate_properties" model="ir.actions.act_window">
+        <field name="name">Estate Properties</field>
+        <field name="res_model">estate.property</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first real estate property
+            </p>
+        </field>
+    </record>
+
+    <!-- Tree (List) View -->
+    <record id="view_estate_property_tree" model="ir.ui.view">
+        <field name="name">estate.property.tree</field>
+        <field name="model">estate.property</field>
+        <field name="arch" type="xml">
+            <tree string="Estate Properties">
+                <field name="name"/>
+                <field name="property_type_id"/>
+                <field name="salesperson_id"/>
+                <field name="buyer_id"/>
+                <field name="tag_ids" widget="many2many_tags"/>
+                <field name="bedrooms"/>
+                <field name="living_area"/>
+                <field name="facades"/>
+                <field name="garage"/>
+                <field name="garden"/>
+                <field name="garden_area"/>
+                <field name="garden_orientation"/>
+                <field name="living_area"/>
+                <field name="garden_area"/>
+                <field name="date_availability"/>
+                <field name="active"/>
+                <field name="name"/>
+                <field name="expected_price"/>
+                <field name="best_price"/>
+                <field name="selling_price"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View for Estate Properties -->
+    <record id="view_estate_property_form" model="ir.ui.view">
+        <field name="name">estate.property.form</field>
+        <field name="model">estate.property</field>
+        <field name="arch" type="xml">
+            <form string="Estate Property">
+                <sheet>
+                    <!-- Main property info -->
+                    <group string="Property Information">
+                        <field name="name"/>
+                        <field name="property_type_id"/>
+                        <field name="tag_ids" widget="many2many_tags"/>
+                        <field name="description"/>
+                        <field name="postcode"/>
+                        <field name="date_availability"/>
+                        <field name="expected_price"/>
+                        <field name="selling_price"/>
+                        <field name="state"/>
+                        <field name="active"/>
+                    </group>
+
+                    <!-- Property features -->
+                    <group string="Features">
+                        <field name="bedrooms"/>
+                        <field name="living_area"/>
+                        <field name="facades"/>
+                        <field name="garage"/>
+                    </group>
+
+                    <!-- Pricing -->
+                    <group string="Pricing">
+                        <field name="expected_price"/>
+                        <field name="selling_price" readonly="1"/>
+                        <field name="best_price" readonly="1"/>
+                    </group>
+
+                    <notebook>
+                        <page name="name" string="string">
+                            <!-- Garden info -->
+                            <group string="Garden">
+                                <field name="garden"/>
+                                <field name="garden_orientation"/>
+                                <field name="living_area"/>
+                                <field name="garden_area"/>
+                                <field name="total_area" readonly="1"/>
+                            </group>
+                        </page>
+
+                        <page name="Sales" string="Sales">
+                            <!-- Sales info -->
+                            <group>
+                                <field name="salesperson_id"/>
+                                <field name="buyer_id"/>
+                            </group>
+                        </page>
+
+                        <!-- 🆕 New Offers tab -->
+                        <page string="Offers">
+                            <field name="offer_ids">
+                                <tree editable="bottom">
+                                    <field name="price"/>
+                                    <field name="partner_id"/>
+                                    <field name="status"/>
+                                    <field name="validity"/>
+                                    <field name="date_deadline"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

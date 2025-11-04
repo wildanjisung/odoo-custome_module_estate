@@ -1,0 +1,40 @@
+<!-- file: /home/$USER/src/tutorials/estate/views/estate_property_type_views.xml -->
+<odoo>
+    <!-- Action for Property Types -->
+    <record id="action_estate_property_types" model="ir.actions.act_window">
+        <field name="name">Property Types</field>
+        <field name="res_model">estate.property.type</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Tree View -->
+    <record id="view_estate_property_type_tree" model="ir.ui.view">
+        <field name="name">estate.property.type.tree</field>
+        <field name="model">estate.property.type</field>
+        <field name="arch" type="xml">
+            <tree string="Property Types">
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_estate_property_type_form" model="ir.ui.view">
+        <field name="name">estate.property.type.form</field>
+        <field name="model">estate.property.type</field>
+        <field name="arch" type="xml">
+            <form string="Property Type">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Menu -->
+    <menuitem id="menu_estate_property_root" name="Estate" sequence="10"/>
+    <menuitem id="menu_estate_properties" name="Properties" parent="menu_estate_property_root" sequence="10" action="action_estate_properties"/>
+    <menuitem id="menu_estate_property_types" name="Property Types" parent="menu_estate_property_root" sequence="20" action="action_estate_property_types"/>
+</odoo>
